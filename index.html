@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ប្រាសាទរោងល្មុង - Rong Lmung Temple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Kantumruy Pro', sans-serif;
+      background: linear-gradient(135deg, #1b1714, #2c241d);
+      color: #f5efe6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: #241e19;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    /* ផ្នែករូបភាពខាងលើ */
+    .image-box {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      overflow: hidden;
+      background: #14110e;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.8s ease;
+    }
+
+    .badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(20, 16, 12, 0.78);
+      color: #f3c969;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ផ្នែកអត្ថបទរំកិលឡើងពីក្រោមទៅលើ */
+    .text-viewport {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+      padding: 0 20px;
+      background: #1e1915;
+    }
+
+    /* ស្រមោលព្រិលខាងលើ និងខាងក្រោមដើម្បីឲ្យអត្ថបទរំកិលស្អាត */
+    .text-viewport::before,
+    .text-viewport::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 40px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .text-viewport::before {
+      top: 0;
+      background: linear-gradient(to bottom, #1e1915, transparent);
+    }
+
+    .text-viewport::after {
+      bottom: 0;
+      background: linear-gradient(to top, #1e1915, transparent);
+    }
+
+    .scroll-content {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 100%;
+      animation: slideUp 28s linear infinite;
+      line-height: 1.85;
+      font-size: 0.96rem;
+    }
+
+    .scroll-content.paused {
+      animation-play-state: paused;
+    }
+
+    .scroll-content h2 {
+      color: #f3c969;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .scroll-content h3 {
+      color: #e6b978;
+      font-size: 1rem;
+      margin: 16px 0 6px;
+    }
+
+    .scroll-content p {
+      margin-bottom: 10px;
+      color: #e8dfd3;
+      text-align: justify;
+    }
+
+    @keyframes slideUp {
+      0% {
+        transform: translateY(0);
+      }
+      100% {
+        transform: translateY(calc(-100% - 290px));
+      }
+    }
+
+    /* ប៊ូតុងបញ្ជា */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #241e19;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 8px;
+    }
+
+    button {
+      flex: 1;
+      padding: 9px 10px;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Kantumruy Pro', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #3a3027;
+      color: #f5efe6;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: #4e4034;
+    }
+
+    button.primary {
+      background: #d4a441;
+      color: #1b1714;
+    }
+
+    button.primary:hover {
+      background: #e5b755;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- រូបភាពខាងលើ -->
+    <div class="image-box">
+      <img id="templeImage" src="rong-lmung.jpg" alt="ប្រាសាទរោងល្មុង">
+      <div class="badge" id="imageLabel">គ្រឹះប្រាសាទរោងល្មុង</div>
+    </div>
+
+    <!-- អត្ថបទរំកិលឡើង -->
+    <div class="text-viewport" id="viewport">
+      <div class="scroll-content" id="scrollText">
+        <h2>ប្រាសាទរោងល្មុង (Rong Lmung)</h2>
+        <p>
+          ប្រាសាទរោងល្មុង ជាសំណង់ប្រាសាទឥដ្ឋបុរាណមួយដែលមិនសូវមានអ្នកស្គាល់ និងមិនសូវមានភ្ញៀវចូលទស្សនាច្រើន បើធៀបនឹងប្រាសាទធំៗនៅក្នុងឧទ្យានអង្គរ។
+        </p>
+
+        <h3>📍 ទីតាំង</h3>
+        <p>
+          ស្ថិតនៅក្នុងឧទ្យានបុរាណវិទ្យាអង្គរ ខេត្តសៀមរាប ចន្លោះកសិន្ធុអង្គរវត្ត និងក្លោងទ្វារខាងត្បូងនៃក្រុងអង្គរធំ។ បរិយាកាសជុំវិញមានភាពស្ងប់ស្ងាត់ និងពោរពេញដោយព្រៃឈើធម្មជាតិ។
+        </p>
+
+        <h3>⏳ សម័យកាល និងប្រវត្តិ</h3>
+        <p>
+          ជាសំណង់ឥដ្ឋបុរាណពីដំណាក់កាលដើមនៃសម័យអង្គរ (ប្រមាណសតវត្សរ៍ទី៩ ដល់ទី១០) ដែលត្រូវបានកត់ត្រាក្នុងបញ្ជីបុរាណវិទ្យា។ តាមការសិក្សា ប្រភពខ្លះបានផ្សារភ្ជាប់ប្រាសាទនេះទៅនឹងសម័យព្រះបាទជ័យវរ្ម័នទី៣។
+        </p>
+
+        <h3>🏛 ស្ថាបត្យកម្ម និងសភាពបច្ចុប្បន្ន</h3>
+        <p>
+          ដើមឡើយជាតួប្រាសាទឥដ្ឋតូចៗចំនួនពីរតម្រៀបតាមទិសជើង-ត្បូង។ បច្ចុប្បន្នតួប្រាសាទខាងលើបានបាក់បែក និងរលុះអស់ នៅសល់តែខឿនឥដ្ឋក្រហមជាថ្នាក់ៗ និងផ្លាកសញ្ញាសម្គាល់នៅច្រកខាងលិច។
+        </p>
+
+        <h3>🌿 តម្លៃបេតិកភណ្ឌ</h3>
+        <p>
+          ទោះបីជាប្រាសាទនេះមានសភាពបាក់បែក និងមិនសូវមានការចាប់អារម្មណ៍ក៏ដោយ ប៉ុន្តែវានៅតែជាភស្តុតាងប្រវត្តិសាស្ត្រដ៏មានតម្លៃដែលគួរស្វែងយល់ និងអភិរក្សសម្រាប់កូនខ្មែរជំនាន់ក្រោយ។
+        </p>
+      </div>
+    </div>
+
+    <!-- ប៊ូតុងបញ្ជា -->
+    <div class="controls">
+      <button class="primary" id="toggleBtn">ផ្អាក</button>
+      <button id="restartBtn">ចាប់ផ្តើមឡើងវិញ</button>
+      <button id="switchImgBtn">ប្តូររូបភាព</button>
+    </div>
+  </div>
+
+  <script>
+    const scrollText = document.getElementById('scrollText');
+    const toggleBtn = document.getElementById('toggleBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const switchImgBtn = document.getElementById('switchImgBtn');
+    const templeImage = document.getElementById('templeImage');
+    const imageLabel = document.getElementById('imageLabel');
+
+    // បញ្ជីរូបភាព (ប្តូរឈ្មោះ file ឲ្យត្រូវនឹងរូបភាពរបស់បង)
+    const images = [
+      { src: '1000013322.jpg', label: 'គ្រឹះប្រាសាទរោងល្មុង' },
+      { src: '1000013318.jpg', label: 'ស្លាកឈ្មោះ ច្រកខាងលិច' }
+    ];
+    let currentImgIndex = 0;
+
+    // ប្តូររូបភាពស្វ័យប្រវត្តិរៀងរាល់ 6 វិនាទី
+    function showNextImage() {
+      currentImgIndex = (currentImgIndex + 1) % images.length;
+      templeImage.style.opacity = 0;
+      setTimeout(() => {
+        templeImage.src = images[currentImgIndex].src;
+        imageLabel.textContent = images[currentImgIndex].label;
+        templeImage.style.opacity = 1;
+      }, 300);
+    }
+
+    setInterval(showNextImage, 6000);
+    switchImgBtn.addEventListener('click', showNextImage);
+
+    // ប៊ូតុង ផ្អាក / បន្ត
+    toggleBtn.addEventListener('click', () => {
+      const isPaused = scrollText.classList.toggle('paused');
+      toggleBtn.textContent = isPaused ? 'បន្ត' : 'ផ្អាក';
+    });
+
+    // ប៊ូតុង ចាប់ផ្តើមឡើងវិញ
+    restartBtn.addEventListener('click', () => {
+      scrollText.style.animation = 'none';
+      void scrollText.offsetWidth; // trigger reflow
+      scrollText.style.animation = 'slideUp 28s linear infinite';
+      scrollText.classList.remove('paused');
+      toggleBtn.textContent = 'ផ្អាក';
+    });
+  </script>
+
+</body>
+</html>
